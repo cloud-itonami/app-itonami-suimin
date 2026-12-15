@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-suimin-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSuimin",
+  "ontologySha256": "dc8c684ae98a91b0e72ec248f042e48091fbd60378819ce9c0926a3241a619c4",
+  "ontologyMetadataSha256": "b8f645ccda6ba6e50ceddacd3f13675d76f9c9259842e35bc3bb6d0b05a0bad1",
+  "sdkTreeSha256": "c9e97093fbc0f7780cb74e1de887de8203a5ae25aaada69807eb21d4e2da62ac",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "26b2bef2448bfe7c0bd4a5714a9c36696b50b93d0484a871ad4cc4a3e347667e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a31fa614c3dafa7e6b351a87308cae809f2ffca5c988fe62ee129921b7606493"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "cae61b2dde2490242432ea4f92a2e2fe2f0094318040bd2079a336dac3237b99"
+    },
+    {
+      "path": "sdk/ontology/actions/activateReferralPathway.ts",
+      "sha256": "b8d701e1c5af0b1f3014f1fd66d28c68ecae6c99dd80f6ba833b70c836bfa91f"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSourceWhitelist.ts",
+      "sha256": "b910eb0be801a47350af412ecf13a18521ca1f8a8225b8102591afe450d9bb64"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSilenReview.ts",
+      "sha256": "882dc73d9a768c274b17c6552013a9a196873f1ac6f482c8d40c18f12682f9c9"
+    },
+    {
+      "path": "sdk/ontology/actions/generateTreatmentSynthesis.ts",
+      "sha256": "522b669a90e6dd2896d8ec8d56c8de81eeb7244352e33fbe5933bf23ceae8ca4"
+    },
+    {
+      "path": "sdk/ontology/actions/updateConditionProfile.ts",
+      "sha256": "524794b422ba6be28acd417cd2592d45cfec6cdc6046f20138937f12aac09477"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2415d56c52ea55696f5a66e6ed4e3809764db2f5f5833cb2df103189b27dbf13"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d483b0c3170bc7923a7bab040124b95998a1a6a2b0b6e8a1dd89c72df91ea6f6"
+    },
+    {
+      "path": "sdk/ontology/objects/ConditionProfile.ts",
+      "sha256": "d1e022e4b05b0e9faccd5e6c2cc28b6a5ce491123adcb31a9654102fa2f6a357"
+    },
+    {
+      "path": "sdk/ontology/objects/ReferralPathway.ts",
+      "sha256": "4cbfe8f240bb94188efbe8249ac4c2041130bf77b657bd815251ea2f71e07c96"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenSuiminReview.ts",
+      "sha256": "00d77fae8abd39c9cdb79c7d6745b7dd65e68a60a1346be44de9794df5de4a9b"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceWhitelistEntry.ts",
+      "sha256": "f407f53360da8d94601a7ac428e87bc7422d3f46681f2a9da129884b84aa9721"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentEvidenceRecord.ts",
+      "sha256": "0599d7c26bdc86df65ec02e3e2bc2a000e44571fab567e004ba197b914d305b4"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentSynthesis.ts",
+      "sha256": "c51abf0bc40fff77330f558f1c931cc3bee09083f8608f9688ce30d6a3e5562e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
