@@ -1,0 +1,193 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace conductSilenReview {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    artifactId: {
+      displayName: 'ArtifactId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    artifactType: {
+      displayName: 'ArtifactType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    complianceStatus: {
+      displayName: 'ComplianceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewId: {
+      displayName: 'ReviewId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    violations: {
+      displayName: 'Violations';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+   */
+  export interface Params {
+    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+
+    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewId: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly violations?: ActionParam.PrimitiveType<'string'> | null;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: conductSilenReview.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<conductSilenReview.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} complianceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} [violations]
+ */
+export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'conductSilenReview';
+    description: 'Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.';
+    displayName: 'Conduct Silen Review';
+    modifiedEntities: {
+      SilenSuiminReview: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: conductSilenReview.ParamsDefinition;
+    rid: 'ri.action.conduct-silen-review';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'conduct-silen-review';
+
+    signatures: conductSilenReview.Signatures;
+  };
+  apiName: 'conductSilenReview';
+  type: 'action';
+  unsanitizedApiName: 'conduct-silen-review';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const conductSilenReview: conductSilenReview = {
+  apiName: 'conductSilenReview',
+  type: 'action',
+  unsanitizedApiName: 'conduct-silen-review',
+  osdkMetadata: $osdkMetadata,
+};
