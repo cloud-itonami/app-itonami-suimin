@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateReferralPathway {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activationTimestamp: {
+      displayName: 'ActivationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,6 +35,12 @@ export namespace activateReferralPathway {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -31,6 +49,12 @@ export namespace activateReferralPathway {
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    institutionName: {
+      displayName: 'InstitutionName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,10 +71,10 @@ export namespace activateReferralPathway {
       nullable: true;
       type: 'boolean';
     };
-    pathwayId: {
-      displayName: 'PathwayId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     regionCode: {
@@ -59,16 +83,10 @@ export namespace activateReferralPathway {
       nullable: false;
       type: 'string';
     };
-    routingPriority: {
-      displayName: 'RoutingPriority';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    targetDisorderCode: {
-      displayName: 'TargetDisorderCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace activateReferralPathway {
   };
 
   /**
-   * Activate a referral pathway for a specific sleep disorder and region, making it available for routing.
+   * Activates a referral routing pathway to a local sleep-medicine institution.
    */
   export interface Params {
+    readonly activationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly institutionName: ActionParam.PrimitiveType<'string'>;
+
     readonly institutionType: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pathwayId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly routingPriority?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly targetDisorderCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace activateReferralPathway {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate a referral pathway for a specific sleep disorder and region, making it available for routing.
+     * Activates a referral routing pathway to a local sleep-medicine institution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateReferralPathway.Params,
@@ -132,29 +156,32 @@ export namespace activateReferralPathway {
 }
 
 /**
- * Activate a referral pathway for a specific sleep disorder and region, making it available for routing.
+ * Activates a referral routing pathway to a local sleep-medicine institution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} institutionName
  * @param {ActionParam.PrimitiveType<"string">} institutionType
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} pathwayId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} regionCode
- * @param {ActionParam.PrimitiveType<"integer">} [routingPriority]
- * @param {ActionParam.PrimitiveType<"string">} targetDisorderCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateReferralPathway extends ActionDefinition<activateReferralPathway.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateReferralPathway';
-    description: 'Activate a referral pathway for a specific sleep disorder and region, making it available for routing.';
+    description: 'Activates a referral routing pathway to a local sleep-medicine institution.';
     displayName: 'Activate Referral Pathway';
     modifiedEntities: {
       ReferralPathway: {

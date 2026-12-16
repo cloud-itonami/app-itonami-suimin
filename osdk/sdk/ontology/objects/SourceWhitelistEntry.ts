@@ -17,31 +17,39 @@ import type {
 
 export namespace SourceWhitelistEntry {
   export type PropertyKeys =
-    | 'approvalDate'
+    | 'approvalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'reviewerNote'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceCategory'
     | 'sourceName'
-    | 'sourceType'
+    | 'sourceUrl'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'whitelistId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly evidenceRecords: $SingleLinkAccessor<TreatmentEvidenceRecord>;
+    readonly evidenceRecord: $SingleLinkAccessor<TreatmentEvidenceRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalDate'
+     *   display name: 'ApprovalTimestamp'
      */
-    readonly approvalDate: $PropType['timestamp'] | undefined;
+    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +65,9 @@ export namespace SourceWhitelistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceId'
+     *   display name: 'EntityId'
      */
-    readonly evidenceId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,9 +89,21 @@ export namespace SourceWhitelistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerNote'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewerNote: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCategory'
+     */
+    readonly sourceCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +113,9 @@ export namespace SourceWhitelistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'SourceType'
+     *   display name: 'SourceUrl'
      */
-    readonly sourceType: $PropType['string'] | undefined;
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +128,6 @@ export namespace SourceWhitelistEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WhitelistId'
-     */
-    readonly whitelistId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -135,16 +149,16 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SourceWhitelistEntry';
-  primaryKeyApiName: 'whitelistId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SourceWhitelistEntry.ObjectSet;
     props: SourceWhitelistEntry.Props;
     linksType: SourceWhitelistEntry.Links;
     strictProps: SourceWhitelistEntry.StrictProps;
-    requiredProps: 'whitelistId';
+    requiredProps: 'entityId';
     apiName: 'SourceWhitelistEntry';
-    description: 'An approved evidence source (journal, database, guideline body) registered in the whitelist; only whitelisted sources may contribute evidence.';
+    description: 'Governed registry entry for an authoritative evidence source (PubMed, Cochrane, AASM, etc.) admitted under the constitutional whitelist.';
     displayName: 'Source Whitelist Entry';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,30 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceRecords: $ObjectMetadata.Link<TreatmentEvidenceRecord, false>;
+      evidenceRecord: $ObjectMetadata.Link<TreatmentEvidenceRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'whitelistId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalDate'
+       *   display name: 'ApprovalTimestamp'
        */
-      approvalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +206,9 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceId'
+       *   display name: 'EntityId'
        */
-      evidenceId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +230,21 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerNote'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewerNote: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCategory'
+       */
+      sourceCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +254,9 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceType'
+       *   display name: 'SourceUrl'
        */
-      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,16 +269,10 @@ export interface SourceWhitelistEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WhitelistId'
-       */
-      whitelistId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.SourceWhitelistEntry';
     status: 'ACTIVE';
-    titleProperty: 'whitelistId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SourceWhitelistEntry = {
   type: 'object',
   apiName: 'SourceWhitelistEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'whitelistId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SourceWhitelistEntry',

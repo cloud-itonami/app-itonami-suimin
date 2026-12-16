@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    artifactType: {
-      displayName: 'ArtifactType';
+    constitutionalViolations: {
+      displayName: 'ConstitutionalViolations';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,6 +35,12 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,23 +53,41 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    reviewedAt: {
-      displayName: 'ReviewedAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewerId: {
       displayName: 'ReviewerId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    reviewScope: {
+      displayName: 'ReviewScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    reviewTimestamp: {
+      displayName: 'ReviewTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,49 +101,47 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    violations: {
-      displayName: 'Violations';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+   * Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
-
-    readonly complianceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly constitutionalViolations: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly violations?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+     * Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSilenReview.Params,
@@ -140,30 +156,32 @@ export namespace conductSilenReview {
 }
 
 /**
- * Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.
+ * Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
- * @param {ActionParam.PrimitiveType<"string">} artifactType
- * @param {ActionParam.PrimitiveType<"string">} complianceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} constitutionalViolations
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
- * @param {ActionParam.PrimitiveType<"string">} reviewId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"string">} reviewScope
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [violations]
  */
 export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSilenReview';
-    description: 'Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.';
+    description: 'Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.';
     displayName: 'Conduct Silen Review';
     modifiedEntities: {
       SilenSuiminReview: {

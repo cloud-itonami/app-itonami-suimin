@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { TreatmentEvidenceRecord } from './TreatmentEvidenceRecord.js';
 import type { TreatmentSynthesis } from './TreatmentSynthesis.js';
-import type { ReferralPathway } from './ReferralPathway.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,28 +20,36 @@ import type {
 
 export namespace ConditionProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'diagnosticCriteria'
     | 'disorderCode'
-    | 'disorderName'
+    | 'disorderLabel'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'lastUpdated'
-    | 'pathwayId'
-    | 'profileId'
-    | 'symptomList'
-    | 'synthesisId'
-    | 'treatmentRelevant'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waveNumber';
 
   export interface Links {
-    readonly referralPathways: $SingleLinkAccessor<ReferralPathway>;
-    readonly synthesis: $SingleLinkAccessor<TreatmentSynthesis>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evidenceRecords: TreatmentEvidenceRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly treatmentSyntheses: TreatmentSynthesis.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,27 +59,27 @@ export namespace ConditionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'DiagnosticCriteria'
-     */
-    readonly diagnosticCriteria: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DisorderCode'
      */
     readonly disorderCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DisorderName'
+     *   display name: 'DisorderLabel'
      */
-    readonly disorderName: $PropType['string'] | undefined;
+    readonly disorderLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -85,39 +95,27 @@ export namespace ConditionProfile {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastUpdated'
      */
     readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PathwayId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pathwayId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SymptomList'
-     */
-    readonly symptomList: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SynthesisId'
-     */
-    readonly synthesisId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TreatmentRelevant'
-     */
-    readonly treatmentRelevant: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,6 +128,12 @@ export namespace ConditionProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveNumber'
+     */
+    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -151,16 +155,16 @@ export interface ConditionProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConditionProfile';
-  primaryKeyApiName: 'profileId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConditionProfile.ObjectSet;
     props: ConditionProfile.Props;
     linksType: ConditionProfile.Links;
     strictProps: ConditionProfile.StrictProps;
-    requiredProps: 'profileId';
+    requiredProps: 'entityId';
     apiName: 'ConditionProfile';
-    description: 'A curated profile of a sleep disorder including clinical characteristics, diagnostic criteria references, and treatment-relevant parameters.';
+    description: 'Canonical profile of a sleep disorder (Wave 1 = OSA/CSA) used as the anchor for evidence synthesis and referral routing.';
     displayName: 'Condition Profile';
     icon: {
       type: 'blueprint';
@@ -169,19 +173,27 @@ export interface ConditionProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referralPathways: $ObjectMetadata.Link<ReferralPathway, false>;
-      synthesis: $ObjectMetadata.Link<TreatmentSynthesis, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evidenceRecords: $ObjectMetadata.Link<TreatmentEvidenceRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      treatmentSyntheses: $ObjectMetadata.Link<TreatmentSynthesis, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +203,27 @@ export interface ConditionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DiagnosticCriteria'
-       */
-      diagnosticCriteria: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DisorderCode'
        */
       disorderCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DisorderName'
+       *   display name: 'DisorderLabel'
        */
-      disorderName: $PropertyDef<'string', 'nullable', 'single'>;
+      disorderLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,39 +239,27 @@ export interface ConditionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastUpdated'
        */
       lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PathwayId'
+       *   display name: 'OntologyVerificationState'
        */
-      pathwayId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SymptomList'
-       */
-      symptomList: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SynthesisId'
-       */
-      synthesisId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TreatmentRelevant'
-       */
-      treatmentRelevant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -272,10 +272,16 @@ export interface ConditionProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveNumber'
+       */
+      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ConditionProfile';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -285,7 +291,7 @@ export const ConditionProfile = {
   type: 'object',
   apiName: 'ConditionProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConditionProfile',

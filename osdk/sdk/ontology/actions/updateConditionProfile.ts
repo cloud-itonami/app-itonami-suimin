@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateConditionProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    diagnosticCriteria: {
-      displayName: 'DiagnosticCriteria';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     disorderCode: {
       displayName: 'DisorderCode';
@@ -29,8 +29,8 @@ export namespace updateConditionProfile {
       nullable: false;
       type: 'string';
     };
-    disorderName: {
-      displayName: 'DisorderName';
+    disorderLabel: {
+      displayName: 'DisorderLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,6 +40,12 @@ export namespace updateConditionProfile {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,41 +59,29 @@ export namespace updateConditionProfile {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastUpdated: {
       displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    pathwayId: {
-      displayName: 'PathwayId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    profileId: {
-      displayName: 'ProfileId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    symptomList: {
-      displayName: 'SymptomList';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    synthesisId: {
-      displayName: 'SynthesisId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    treatmentRelevant: {
-      displayName: 'TreatmentRelevant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -101,47 +95,53 @@ export namespace updateConditionProfile {
       nullable: false;
       type: 'string';
     };
+    waveNumber: {
+      displayName: 'WaveNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.
+   * Updates the disorder code, label, or active status of a sleep-disorder condition profile.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly diagnosticCriteria?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly disorderCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly disorderName: ActionParam.PrimitiveType<'string'>;
+    readonly disorderLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly pathwayId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly profileId: ActionParam.PrimitiveType<'string'>;
-
-    readonly symptomList: ActionParam.PrimitiveType<'string'>;
-
-    readonly synthesisId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly treatmentRelevant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waveNumber: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.
+     * Updates the disorder code, label, or active status of a sleep-disorder condition profile.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateConditionProfile.Params,
@@ -156,32 +156,32 @@ export namespace updateConditionProfile {
 }
 
 /**
- * Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.
+ * Updates the disorder code, label, or active status of a sleep-disorder condition profile.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [diagnosticCriteria]
  * @param {ActionParam.PrimitiveType<"string">} disorderCode
- * @param {ActionParam.PrimitiveType<"string">} disorderName
+ * @param {ActionParam.PrimitiveType<"string">} disorderLabel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} [pathwayId]
- * @param {ActionParam.PrimitiveType<"string">} profileId
- * @param {ActionParam.PrimitiveType<"string">} symptomList
- * @param {ActionParam.PrimitiveType<"string">} [synthesisId]
- * @param {ActionParam.PrimitiveType<"boolean">} [treatmentRelevant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} waveNumber
  */
 export interface updateConditionProfile extends ActionDefinition<updateConditionProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateConditionProfile';
-    description: 'Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.';
+    description: 'Updates the disorder code, label, or active status of a sleep-disorder condition profile.';
     displayName: 'Update Condition Profile';
     modifiedEntities: {
       ConditionProfile: {

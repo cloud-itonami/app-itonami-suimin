@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-suimin")
   (:iri-base "https://itonami.cloud/ns/suimin-sleep-evidence#")
-
-  (class :suimin-sleep-evidence/TreatmentEvidenceRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/evidenceId)
-    (:required [:suimin-sleep-evidence/evidenceId :suimin-sleep-evidence/sourceIdentifier :suimin-sleep-evidence/studyDesign :suimin-sleep-evidence/gradeLevel :suimin-sleep-evidence/treatmentModality :suimin-sleep-evidence/publicationYear :suimin-sleep-evidence/abstractSummary :suimin-sleep-evidence/synthesisId])
-    (:invariant "gradeLevel must be one of {high, moderate, low, very-low} AND sourceIdentifier must resolve to an approved SourceWhitelistEntry")
-    (:meaning "Enforces that every TreatmentEvidenceRecord carries a valid GRADE grade and that no evidence from non-whitelisted sources enters the synthes"))
-
-  (class :suimin-sleep-evidence/SourceWhitelistEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/whitelistId)
-    (:required [:suimin-sleep-evidence/whitelistId :suimin-sleep-evidence/sourceName :suimin-sleep-evidence/sourceType :suimin-sleep-evidence/isApproved :suimin-sleep-evidence/approvalDate :suimin-sleep-evidence/reviewerNote :suimin-sleep-evidence/evidenceId])
-    (:invariant "disclaimerText is non-empty AND contains reference to local sleep-medicine institutions")
-    (:meaning "Guarantees that every TreatmentSynthesis artifact includes the mandatory disclaimer directing users to sleep-specialty institutions."))
-
-  (class :suimin-sleep-evidence/TreatmentSynthesis
-    (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/synthesisId)
-    (:required [:suimin-sleep-evidence/synthesisId :suimin-sleep-evidence/disorderCode :suimin-sleep-evidence/disorderName :suimin-sleep-evidence/treatmentLandscape :suimin-sleep-evidence/disclaimerText :suimin-sleep-evidence/generatedAt :suimin-sleep-evidence/isCurrent :suimin-sleep-evidence/reviewId])
-    (:invariant "No property value in any linked artifact matches individual-diagnostic patterns (AHI values, PSG readings, personal prescriptions)")
-    (:meaning "Prevents any artifact from containing individual-level diagnosis, AHI scoring, or PSG interpretation."))
-
-  (class :suimin-sleep-evidence/ReferralPathway
-    (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/pathwayId)
-    (:required [:suimin-sleep-evidence/pathwayId :suimin-sleep-evidence/targetDisorderCode :suimin-sleep-evidence/institutionType :suimin-sleep-evidence/regionCode :suimin-sleep-evidence/routingPriority :suimin-sleep-evidence/isActive])
-    (:invariant "All TreatmentEvidenceRecord.sourceIdentifier values must map to SourceWhitelistEntry where isApproved = true")
-    (:meaning "Ensures the evidence synthesis pipeline only draws from approved sources, blocking general web content, blogs, vendor materials, and anecdot"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :suimin-sleep-evidence/ConditionProfile
     (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/profileId)
-    (:required [:suimin-sleep-evidence/profileId :suimin-sleep-evidence/disorderCode :suimin-sleep-evidence/disorderName :suimin-sleep-evidence/symptomList :suimin-sleep-evidence/diagnosticCriteria :suimin-sleep-evidence/treatmentRelevant :suimin-sleep-evidence/lastUpdated :suimin-sleep-evidence/synthesisId :suimin-sleep-evidence/pathwayId])
-    (:invariant "ReferralPathway.isActive = true implies a linked ConditionProfile.treatmentRelevant = true AND institutionType is in {sleep-specialty-clinic")
-    (:meaning "Guarantees that referral pathways are only activated for conditions with established treatment evidence and point to certified institutions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/disorderCode :suimin-sleep-evidence/disorderLabel :suimin-sleep-evidence/waveNumber :suimin-sleep-evidence/isActive :suimin-sleep-evidence/lastUpdated])
+    (:invariant "A ConditionProfile must carry a valid ICD-11 or ICSD-3 disorderCode and cannot be deactivated while active TreatmentSyntheses reference it.")
+    (:meaning "Anchor entity that scopes all evidence synthesis and referral routing to a single sleep disorder."))
+
+  (class :suimin-sleep-evidence/SourceWhitelistEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/sourceName :suimin-sleep-evidence/sourceUrl :suimin-sleep-evidence/sourceCategory :suimin-sleep-evidence/isApproved :suimin-sleep-evidence/approvalTimestamp])
+    (:invariant "No TreatmentEvidenceRecord may reference a SourceWhitelistEntry where isApproved is false; non-whitelisted sources (blogs, vendor materials,")
+    (:meaning "Governance gate that admits or rejects evidence sources under the constitutional whitelist policy."))
+
+  (class :suimin-sleep-evidence/TreatmentEvidenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/doiOrPmid :suimin-sleep-evidence/studyDesign :suimin-sleep-evidence/treatmentModality :suimin-sleep-evidence/gradeEvidenceLevel :suimin-sleep-evidence/extractionTimestamp])
+    (:invariant "Every TreatmentEvidenceRecord must have a non-null doiOrPmid and a valid gradeEvidenceLevel; records lacking provenance cannot enter the syn")
+    (:meaning "Atomic evidence unit carrying study-design and GRADE metadata extracted exclusively from whitelisted sources."))
+
+  (class :suimin-sleep-evidence/TreatmentSynthesis
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/synthesisVersion :suimin-sleep-evidence/disclaimerAttached :suimin-sleep-evidence/treatmentOptionCount :suimin-sleep-evidence/generationTimestamp :suimin-sleep-evidence/isPublished])
+    (:invariant "disclaimerAttached must always be true before isPublished can be set to true; synthesis without the non-diagnostic disclaimer is constitutio")
+    (:meaning "Composite artifact that aggregates treatment-option evidence into a reader-facing landscape with mandatory disclaimer."))
+
+  (class :suimin-sleep-evidence/ReferralPathway
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/institutionName :suimin-sleep-evidence/institutionType :suimin-sleep-evidence/regionCode :suimin-sleep-evidence/isActive :suimin-sleep-evidence/activationTimestamp])
+    (:invariant "A ReferralPathway cannot be activated unless its parent TreatmentSynthesis has passed SilenSuiminReview with isApproved true.")
+    (:meaning "Routing bridge connecting synthesized treatment information to local sleep-medicine institutions."))
 
   (class :suimin-sleep-evidence/SilenSuiminReview
     (:extends [:kotoba/Resource])
-    (:implements [:suimin-sleep-evidence/DomainGovernedArtifact])
-    (:primary-key :suimin-sleep-evidence/reviewId)
-    (:required [:suimin-sleep-evidence/reviewId :suimin-sleep-evidence/artifactType :suimin-sleep-evidence/artifactId :suimin-sleep-evidence/complianceStatus :suimin-sleep-evidence/violations :suimin-sleep-evidence/reviewedAt :suimin-sleep-evidence/reviewerId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An editorial review record documenting constitutional compliance checks (ADR-2606072800 N1-N10) against generated artifacts."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :suimin-sleep-evidence/entityId)
+    (:required [:suimin-sleep-evidence/entityId :suimin-sleep-evidence/reviewScope :suimin-sleep-evidence/constitutionalViolations :suimin-sleep-evidence/reviewerId :suimin-sleep-evidence/reviewTimestamp :suimin-sleep-evidence/isApproved])
+    (:invariant "If constitutionalViolations > 0, isApproved must be false; no synthesis or referral pathway may be released without a passing review.")
+    (:meaning "Constitutional audit artifact that enforces N1-N10 constraints before any artifact release."))
 
-  (relation :suimin-sleep-evidence/evidenceFromSource
+  (relation :suimin-sleep-evidence/conditionHasEvidenceRecords
+    (:from :suimin-sleep-evidence/ConditionProfile)
+    (:to :suimin-sleep-evidence/TreatmentEvidenceRecord)
+    (:foreign-key :suimin-sleep-evidence/entityId))
+
+  (relation :suimin-sleep-evidence/evidenceRecordSourcedFromWhitelist
     (:from :suimin-sleep-evidence/TreatmentEvidenceRecord)
     (:to :suimin-sleep-evidence/SourceWhitelistEntry)
-    (:foreign-key :suimin-sleep-evidence/evidenceId))
+    (:foreign-key :suimin-sleep-evidence/entityId))
 
-  (relation :suimin-sleep-evidence/synthesisIncludesEvidence
+  (relation :suimin-sleep-evidence/conditionProfileHasSynthesis
+    (:from :suimin-sleep-evidence/ConditionProfile)
+    (:to :suimin-sleep-evidence/TreatmentSynthesis)
+    (:foreign-key :suimin-sleep-evidence/entityId))
+
+  (relation :suimin-sleep-evidence/treatmentSynthesisRoutesToReferral
     (:from :suimin-sleep-evidence/TreatmentSynthesis)
-    (:to :suimin-sleep-evidence/TreatmentEvidenceRecord)
-    (:foreign-key :suimin-sleep-evidence/synthesisId))
+    (:to :suimin-sleep-evidence/ReferralPathway)
+    (:foreign-key :suimin-sleep-evidence/entityId))
 
-  (relation :suimin-sleep-evidence/synthesisForCondition
-    (:from :suimin-sleep-evidence/TreatmentSynthesis)
-    (:to :suimin-sleep-evidence/ConditionProfile)
-    (:foreign-key :suimin-sleep-evidence/synthesisId))
-
-  (relation :suimin-sleep-evidence/referralForCondition
-    (:from :suimin-sleep-evidence/ReferralPathway)
-    (:to :suimin-sleep-evidence/ConditionProfile)
-    (:foreign-key :suimin-sleep-evidence/pathwayId))
-
-  (relation :suimin-sleep-evidence/reviewCoversArtifact
+  (relation :suimin-sleep-evidence/silenReviewAuditsArtifact
     (:from :suimin-sleep-evidence/SilenSuiminReview)
     (:to :suimin-sleep-evidence/TreatmentSynthesis)
-    (:foreign-key :suimin-sleep-evidence/reviewId))
+    (:foreign-key :suimin-sleep-evidence/entityId))
 
-  (action :suimin-sleep-evidence/approve-source-whitelist
-    (:target :suimin-sleep-evidence/SourceWhitelistEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp."))
+  (cross-relation :suimin-sleep-evidence/suiminSleepEvidenceToRepositoryAnchor
+    (:from :suimin-sleep-evidence/ConditionProfile)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :suimin-sleep-evidence/repositoryAnchorId))
 
-  (action :suimin-sleep-evidence/generate-treatment-synthesis
-    (:target :suimin-sleep-evidence/TreatmentSynthesis)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading."))
-
-  (action :suimin-sleep-evidence/conduct-silen-review
-    (:target :suimin-sleep-evidence/SilenSuiminReview)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict."))
-
-  (action :suimin-sleep-evidence/activate-referral-pathway
-    (:target :suimin-sleep-evidence/ReferralPathway)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Activate a referral pathway for a specific sleep disorder and region, making it available for routing."))
+  (cross-relation :suimin-sleep-evidence/suiminSleepEvidenceToCanonicalParent
+    (:from :suimin-sleep-evidence/ConditionProfile)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :suimin-sleep-evidence/canonicalTargetId))
 
   (action :suimin-sleep-evidence/update-condition-profile
     (:target :suimin-sleep-evidence/ConditionProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources."))
+    (:meaning "Updates the disorder code, label, or active status of a sleep-disorder condition profile."))
+
+  (action :suimin-sleep-evidence/approve-source-whitelist
+    (:target :suimin-sleep-evidence/SourceWhitelistEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a candidate evidence source onto the constitutional whitelist after admission review."))
+
+  (action :suimin-sleep-evidence/conduct-silen-review
+    (:target :suimin-sleep-evidence/SilenSuiminReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch."))
+
+  (action :suimin-sleep-evidence/generate-treatment-synthesis
+    (:target :suimin-sleep-evidence/TreatmentSynthesis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assembles a treatment-option landscape from approved evidence records for a given condition profile."))
+
+  (action :suimin-sleep-evidence/activate-referral-pathway
+    (:target :suimin-sleep-evidence/ReferralPathway)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a referral routing pathway to a local sleep-medicine institution."))
 
 )

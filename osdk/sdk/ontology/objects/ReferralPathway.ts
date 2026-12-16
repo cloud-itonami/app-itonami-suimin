@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConditionProfile } from './ConditionProfile.js';
+import type { TreatmentSynthesis } from './TreatmentSynthesis.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,39 @@ import type {
 
 export namespace ReferralPathway {
   export type PropertyKeys =
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'institutionName'
     | 'institutionType'
     | 'isActive'
-    | 'pathwayId'
+    | 'ontologyVerificationState'
     | 'regionCode'
-    | 'routingPriority'
-    | 'targetDisorderCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly conditionProfiles: ConditionProfile.ObjectSet;
+    readonly treatmentSynthesis: $SingleLinkAccessor<TreatmentSynthesis>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivationTimestamp'
+     */
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +65,12 @@ export namespace ReferralPathway {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -59,6 +80,12 @@ export namespace ReferralPathway {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InstitutionName'
+     */
+    readonly institutionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +101,9 @@ export namespace ReferralPathway {
     /**
      *   property status: active
      *
-     *   display name: 'PathwayId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pathwayId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +113,9 @@ export namespace ReferralPathway {
     /**
      *   property status: active
      *
-     *   display name: 'RoutingPriority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routingPriority: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetDisorderCode'
-     */
-    readonly targetDisorderCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ReferralPathway';
-  primaryKeyApiName: 'pathwayId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ReferralPathway.ObjectSet;
     props: ReferralPathway.Props;
     linksType: ReferralPathway.Links;
     strictProps: ReferralPathway.StrictProps;
-    requiredProps: 'pathwayId';
+    requiredProps: 'entityId';
     apiName: 'ReferralPathway';
-    description: 'A routing definition connecting a sleep disorder to local sleep-medicine institutions (sleep-specialty clinics, certified sleep-testing facilities).';
+    description: 'Routing record connecting a synthesized treatment landscape to local sleep-medicine institutions (sleep specialty clinics, certified sleep-testing facilities).';
     displayName: 'Referral Pathway';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conditionProfiles: $ObjectMetadata.Link<ConditionProfile, true>;
+      treatmentSynthesis: $ObjectMetadata.Link<TreatmentSynthesis, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pathwayId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivationTimestamp'
+       */
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +206,12 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -182,6 +221,12 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InstitutionName'
+       */
+      institutionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +242,9 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PathwayId'
+       *   display name: 'OntologyVerificationState'
        */
-      pathwayId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +254,9 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoutingPriority'
+       *   display name: 'RepositoryAnchorId'
        */
-      routingPriority: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetDisorderCode'
-       */
-      targetDisorderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
     };
     rid: 'ri.ReferralPathway';
     status: 'ACTIVE';
-    titleProperty: 'pathwayId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const ReferralPathway = {
   type: 'object',
   apiName: 'ReferralPathway',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pathwayId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ReferralPathway',

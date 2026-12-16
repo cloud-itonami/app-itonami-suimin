@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ConditionProfile } from './ConditionProfile.js';
 import type { SourceWhitelistEntry } from './SourceWhitelistEntry.js';
-import type { TreatmentSynthesis } from './TreatmentSynthesis.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,33 +18,34 @@ import type {
 
 export namespace TreatmentEvidenceRecord {
   export type PropertyKeys =
-    | 'abstractSummary'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'doiOrPmid'
     | 'egressPermitted'
-    | 'evidenceId'
+    | 'entityId'
     | 'executionMode'
+    | 'extractionTimestamp'
     | 'governanceStatus'
-    | 'gradeLevel'
-    | 'publicationYear'
-    | 'sourceIdentifier'
+    | 'gradeEvidenceLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'studyDesign'
-    | 'synthesisId'
     | 'treatmentModality'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceEntries: SourceWhitelistEntry.ObjectSet;
-    readonly synthesis: $SingleLinkAccessor<TreatmentSynthesis>;
+    readonly conditionProfile: $SingleLinkAccessor<ConditionProfile>;
+    readonly sourceWhitelistEntries: SourceWhitelistEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AbstractSummary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly abstractSummary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +55,21 @@ export namespace TreatmentEvidenceRecord {
     /**
      *   property status: active
      *
+     *   display name: 'DoiOrPmid'
+     */
+    readonly doiOrPmid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceId'
+     *   display name: 'EntityId'
      */
-    readonly evidenceId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -72,39 +79,39 @@ export namespace TreatmentEvidenceRecord {
     /**
      *   property status: active
      *
+     *   display name: 'ExtractionTimestamp'
+     */
+    readonly extractionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GradeLevel'
+     *   display name: 'GradeEvidenceLevel'
      */
-    readonly gradeLevel: $PropType['string'] | undefined;
+    readonly gradeEvidenceLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationYear'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationYear: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceIdentifier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceIdentifier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StudyDesign'
      */
     readonly studyDesign: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SynthesisId'
-     */
-    readonly synthesisId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +151,16 @@ export interface TreatmentEvidenceRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TreatmentEvidenceRecord';
-  primaryKeyApiName: 'evidenceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TreatmentEvidenceRecord.ObjectSet;
     props: TreatmentEvidenceRecord.Props;
     linksType: TreatmentEvidenceRecord.Links;
     strictProps: TreatmentEvidenceRecord.StrictProps;
-    requiredProps: 'evidenceId';
+    requiredProps: 'entityId';
     apiName: 'TreatmentEvidenceRecord';
-    description: 'A single evidence item (RCT, systematic review, cohort study, guideline) extracted from a whitelisted source and graded via GRADE methodology.';
+    description: 'Individual evidence record extracted from a whitelisted source, carrying study design, GRADE evidence level, and treatment modality metadata.';
     displayName: 'Treatment Evidence Record';
     icon: {
       type: 'blueprint';
@@ -162,25 +169,25 @@ export interface TreatmentEvidenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceEntries: $ObjectMetadata.Link<SourceWhitelistEntry, true>;
-      synthesis: $ObjectMetadata.Link<TreatmentSynthesis, false>;
+      conditionProfile: $ObjectMetadata.Link<ConditionProfile, false>;
+      sourceWhitelistEntries: $ObjectMetadata.Link<SourceWhitelistEntry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'evidenceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AbstractSummary'
+       *   display name: 'CanonicalTargetId'
        */
-      abstractSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +197,21 @@ export interface TreatmentEvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DoiOrPmid'
+       */
+      doiOrPmid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceId'
+       *   display name: 'EntityId'
        */
-      evidenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,39 +221,39 @@ export interface TreatmentEvidenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExtractionTimestamp'
+       */
+      extractionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GradeLevel'
+       *   display name: 'GradeEvidenceLevel'
        */
-      gradeLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      gradeEvidenceLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationYear'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceIdentifier'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StudyDesign'
        */
       studyDesign: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SynthesisId'
-       */
-      synthesisId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +275,7 @@ export interface TreatmentEvidenceRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.TreatmentEvidenceRecord';
     status: 'ACTIVE';
-    titleProperty: 'evidenceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +285,7 @@ export const TreatmentEvidenceRecord = {
   type: 'object',
   apiName: 'TreatmentEvidenceRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'evidenceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TreatmentEvidenceRecord',
