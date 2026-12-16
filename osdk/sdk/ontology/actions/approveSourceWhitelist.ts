@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveSourceWhitelist {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalDate: {
-      displayName: 'ApprovalDate';
+    approvalTimestamp: {
+      displayName: 'ApprovalTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,10 +35,10 @@ export namespace approveSourceWhitelist {
       nullable: false;
       type: 'boolean';
     };
-    evidenceId: {
-      displayName: 'EvidenceId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -50,13 +56,25 @@ export namespace approveSourceWhitelist {
     isApproved: {
       displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    reviewerNote: {
-      displayName: 'ReviewerNote';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCategory: {
+      displayName: 'SourceCategory';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     sourceName: {
@@ -65,8 +83,8 @@ export namespace approveSourceWhitelist {
       nullable: false;
       type: 'string';
     };
-    sourceType: {
-      displayName: 'SourceType';
+    sourceUrl: {
+      displayName: 'SourceUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,49 +101,47 @@ export namespace approveSourceWhitelist {
       nullable: false;
       type: 'string';
     };
-    whitelistId: {
-      displayName: 'WhitelistId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.
+   * Approves a candidate evidence source onto the constitutional whitelist after admission review.
    */
   export interface Params {
-    readonly approvalDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly approvalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewerNote?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly sourceName: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceType: ActionParam.PrimitiveType<'string'>;
+    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly whitelistId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.
+     * Approves a candidate evidence source onto the constitutional whitelist after admission review.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveSourceWhitelist.Params,
@@ -140,30 +156,32 @@ export namespace approveSourceWhitelist {
 }
 
 /**
- * Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.
+ * Approves a candidate evidence source onto the constitutional whitelist after admission review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [approvalDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvalTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [evidenceId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isApproved
- * @param {ActionParam.PrimitiveType<"string">} [reviewerNote]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCategory
  * @param {ActionParam.PrimitiveType<"string">} sourceName
- * @param {ActionParam.PrimitiveType<"string">} sourceType
+ * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} whitelistId
  */
 export interface approveSourceWhitelist extends ActionDefinition<approveSourceWhitelist.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveSourceWhitelist';
-    description: 'Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.';
+    description: 'Approves a candidate evidence source onto the constitutional whitelist after admission review.';
     displayName: 'Approve Source Whitelist';
     modifiedEntities: {
       SourceWhitelistEntry: {

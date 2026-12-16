@@ -17,43 +17,39 @@ import type {
 
 export namespace SilenSuiminReview {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'artifactType'
-    | 'complianceStatus'
+    | 'canonicalTargetId'
+    | 'constitutionalViolations'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reviewedAt'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewerId'
-    | 'reviewId'
+    | 'reviewScope'
+    | 'reviewTimestamp'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'violations';
+    | 'validationDigest';
 
   export interface Links {
-    readonly synthesisRecords: TreatmentSynthesis.ObjectSet;
+    readonly auditedSyntheses: TreatmentSynthesis.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'ConstitutionalViolations'
      */
-    readonly artifactType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceStatus'
-     */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly constitutionalViolations: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -69,6 +65,12 @@ export namespace SilenSuiminReview {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,9 +83,21 @@ export namespace SilenSuiminReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'IsApproved'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +107,15 @@ export namespace SilenSuiminReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'ReviewScope'
      */
-    readonly reviewId: $PropType['string'];
+    readonly reviewScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewTimestamp'
+     */
+    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +128,6 @@ export namespace SilenSuiminReview {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Violations'
-     */
-    readonly violations: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +149,16 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilenSuiminReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilenSuiminReview.ObjectSet;
     props: SilenSuiminReview.Props;
     linksType: SilenSuiminReview.Links;
     strictProps: SilenSuiminReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilenSuiminReview';
-    description: 'An editorial review record documenting constitutional compliance checks (ADR-2606072800 N1-N10) against generated artifacts.';
+    description: 'Governed review artifact that audits a synthesis or evidence batch against constitutional constraints (N1-N10) before release.';
     displayName: 'Silent Suimin Review';
     icon: {
       type: 'blueprint';
@@ -153,36 +167,30 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      synthesisRecords: $ObjectMetadata.Link<TreatmentSynthesis, true>;
+      auditedSyntheses: $ObjectMetadata.Link<TreatmentSynthesis, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'ConstitutionalViolations'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceStatus'
-       */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      constitutionalViolations: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,6 +206,12 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,9 +224,21 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'IsApproved'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +248,15 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'ReviewScope'
        */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewTimestamp'
+       */
+      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,16 +269,10 @@ export interface SilenSuiminReview extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Violations'
-       */
-      violations: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SilenSuiminReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SilenSuiminReview = {
   type: 'object',
   apiName: 'SilenSuiminReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilenSuiminReview',

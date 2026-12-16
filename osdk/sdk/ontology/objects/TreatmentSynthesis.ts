@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentEvidenceRecord } from './TreatmentEvidenceRecord.js';
 import type { ConditionProfile } from './ConditionProfile.js';
+import type { ReferralPathway } from './ReferralPathway.js';
 import type { SilenSuiminReview } from './SilenSuiminReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,28 +19,35 @@ import type {
 
 export namespace TreatmentSynthesis {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclaimerText'
-    | 'disorderCode'
-    | 'disorderName'
+    | 'disclaimerAttached'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
+    | 'generationTimestamp'
     | 'governanceStatus'
-    | 'isCurrent'
-    | 'reviewId'
-    | 'synthesisId'
-    | 'treatmentLandscape'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'synthesisVersion'
+    | 'treatmentOptionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly conditionProfiles: ConditionProfile.ObjectSet;
-    readonly evidenceRecords: TreatmentEvidenceRecord.ObjectSet;
-    readonly review: $SingleLinkAccessor<SilenSuiminReview>;
+    readonly conditionProfile: $SingleLinkAccessor<ConditionProfile>;
+    readonly referralPathways: ReferralPathway.ObjectSet;
+    readonly silenReview: $SingleLinkAccessor<SilenSuiminReview>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +57,9 @@ export namespace TreatmentSynthesis {
     /**
      *   property status: active
      *
-     *   display name: 'DisclaimerText'
+     *   display name: 'DisclaimerAttached'
      */
-    readonly disclaimerText: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisorderCode'
-     */
-    readonly disorderCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisorderName'
-     */
-    readonly disorderName: $PropType['string'] | undefined;
+    readonly disclaimerAttached: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +69,21 @@ export namespace TreatmentSynthesis {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'GenerationTimestamp'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly generationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,27 +93,33 @@ export namespace TreatmentSynthesis {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrent'
+     *   display name: 'IsPublished'
      */
-    readonly isCurrent: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SynthesisId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly synthesisId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TreatmentLandscape'
+     *   display name: 'SynthesisVersion'
      */
-    readonly treatmentLandscape: $PropType['string'] | undefined;
+    readonly synthesisVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TreatmentOptionCount'
+     */
+    readonly treatmentOptionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +153,16 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TreatmentSynthesis';
-  primaryKeyApiName: 'synthesisId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TreatmentSynthesis.ObjectSet;
     props: TreatmentSynthesis.Props;
     linksType: TreatmentSynthesis.Links;
     strictProps: TreatmentSynthesis.StrictProps;
-    requiredProps: 'synthesisId';
+    requiredProps: 'entityId';
     apiName: 'TreatmentSynthesis';
-    description: 'A synthesized landscape of treatment options for a specific sleep disorder, aggregating graded evidence and presenting a plain-language comparison.';
+    description: 'Synthesized landscape of treatment options for a condition, assembled from whitelisted evidence records with mandatory disclaimer attachment.';
     displayName: 'Treatment Synthesis';
     icon: {
       type: 'blueprint';
@@ -164,20 +171,26 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conditionProfiles: $ObjectMetadata.Link<ConditionProfile, true>;
-      evidenceRecords: $ObjectMetadata.Link<TreatmentEvidenceRecord, true>;
-      review: $ObjectMetadata.Link<SilenSuiminReview, false>;
+      conditionProfile: $ObjectMetadata.Link<ConditionProfile, false>;
+      referralPathways: $ObjectMetadata.Link<ReferralPathway, true>;
+      silenReview: $ObjectMetadata.Link<SilenSuiminReview, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'synthesisId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +200,9 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisclaimerText'
+       *   display name: 'DisclaimerAttached'
        */
-      disclaimerText: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisorderCode'
-       */
-      disorderCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisorderName'
-       */
-      disorderName: $PropertyDef<'string', 'nullable', 'single'>;
+      disclaimerAttached: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,15 +212,21 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'GenerationTimestamp'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      generationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,27 +236,33 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrent'
+       *   display name: 'IsPublished'
        */
-      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SynthesisId'
+       *   display name: 'RepositoryAnchorId'
        */
-      synthesisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreatmentLandscape'
+       *   display name: 'SynthesisVersion'
        */
-      treatmentLandscape: $PropertyDef<'string', 'nullable', 'single'>;
+      synthesisVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TreatmentOptionCount'
+       */
+      treatmentOptionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +278,7 @@ export interface TreatmentSynthesis extends $ObjectTypeDefinition {
     };
     rid: 'ri.TreatmentSynthesis';
     status: 'ACTIVE';
-    titleProperty: 'synthesisId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +288,7 @@ export const TreatmentSynthesis = {
   type: 'object',
   apiName: 'TreatmentSynthesis',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'synthesisId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TreatmentSynthesis',

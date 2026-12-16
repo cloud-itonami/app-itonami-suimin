@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,76 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-suimin under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objTreatmentEvidenceRecord = defineObject({
-  apiName: "TreatmentEvidenceRecord",
-  displayName: "Treatment Evidence Record",
-  pluralDisplayName: "Treatment Evidence Records",
-  description: "A single evidence item (RCT, systematic review, cohort study, guideline) extracted from a whitelisted source and graded via GRADE methodology.",
-  primaryKeyPropertyApiName: "evidenceId",
-  titlePropertyApiName: "evidenceId",
+export const objConditionProfile = defineObject({
+  apiName: "ConditionProfile",
+  displayName: "Condition Profile",
+  pluralDisplayName: "Condition Profiles",
+  description: "Canonical profile of a sleep disorder (Wave 1 = OSA/CSA) used as the anchor for evidence synthesis and referral routing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    evidenceId: str(),
-    sourceIdentifier: str(),
-    studyDesign: str(),
-    gradeLevel: str(),
-    treatmentModality: str(),
-    publicationYear: int(),
-    abstractSummary: str(),
-    synthesisId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    disorderCode: str(),
+    disorderLabel: str(),
+    waveNumber: int(),
+    isActive: bool(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -110,22 +155,51 @@ export const objSourceWhitelistEntry = defineObject({
   apiName: "SourceWhitelistEntry",
   displayName: "Source Whitelist Entry",
   pluralDisplayName: "Source Whitelist Entrys",
-  description: "An approved evidence source (journal, database, guideline body) registered in the whitelist; only whitelisted sources may contribute evidence.",
-  primaryKeyPropertyApiName: "whitelistId",
-  titlePropertyApiName: "whitelistId",
+  description: "Governed registry entry for an authoritative evidence source (PubMed, Cochrane, AASM, etc.) admitted under the constitutional whitelist.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    whitelistId: str(),
+    entityId: str(),
     sourceName: str(),
-    sourceType: str(),
+    sourceUrl: str(),
+    sourceCategory: str(),
     isApproved: bool(),
-    approvalDate: ts(),
-    reviewerNote: str(),
-    evidenceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    approvalTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTreatmentEvidenceRecord = defineObject({
+  apiName: "TreatmentEvidenceRecord",
+  displayName: "Treatment Evidence Record",
+  pluralDisplayName: "Treatment Evidence Records",
+  description: "Individual evidence record extracted from a whitelisted source, carrying study design, GRADE evidence level, and treatment modality metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    doiOrPmid: str(),
+    studyDesign: str(),
+    treatmentModality: str(),
+    gradeEvidenceLevel: str(),
+    extractionTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,23 +209,24 @@ export const objTreatmentSynthesis = defineObject({
   apiName: "TreatmentSynthesis",
   displayName: "Treatment Synthesis",
   pluralDisplayName: "Treatment Synthesises",
-  description: "A synthesized landscape of treatment options for a specific sleep disorder, aggregating graded evidence and presenting a plain-language comparison.",
-  primaryKeyPropertyApiName: "synthesisId",
-  titlePropertyApiName: "synthesisId",
+  description: "Synthesized landscape of treatment options for a condition, assembled from whitelisted evidence records with mandatory disclaimer attachment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    synthesisId: str(),
-    disorderCode: str(),
-    disorderName: str(),
-    treatmentLandscape: str(),
-    disclaimerText: str(),
-    generatedAt: ts(),
-    isCurrent: bool(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    synthesisVersion: str(),
+    disclaimerAttached: bool(),
+    treatmentOptionCount: int(),
+    generationTimestamp: ts(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -161,48 +236,24 @@ export const objReferralPathway = defineObject({
   apiName: "ReferralPathway",
   displayName: "Referral Pathway",
   pluralDisplayName: "Referral Pathways",
-  description: "A routing definition connecting a sleep disorder to local sleep-medicine institutions (sleep-specialty clinics, certified sleep-testing facilities).",
-  primaryKeyPropertyApiName: "pathwayId",
-  titlePropertyApiName: "pathwayId",
+  description: "Routing record connecting a synthesized treatment landscape to local sleep-medicine institutions (sleep specialty clinics, certified sleep-testing facilities).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pathwayId: str(),
-    targetDisorderCode: str(),
+    entityId: str(),
+    institutionName: str(),
     institutionType: str(),
     regionCode: str(),
-    routingPriority: int(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConditionProfile = defineObject({
-  apiName: "ConditionProfile",
-  displayName: "Condition Profile",
-  pluralDisplayName: "Condition Profiles",
-  description: "A curated profile of a sleep disorder including clinical characteristics, diagnostic criteria references, and treatment-relevant parameters.",
-  primaryKeyPropertyApiName: "profileId",
-  titlePropertyApiName: "profileId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    profileId: str(),
-    disorderCode: str(),
-    disorderName: str(),
-    symptomList: str(),
-    diagnosticCriteria: str(),
-    treatmentRelevant: bool(),
-    lastUpdated: ts(),
-    synthesisId: str(),
-    pathwayId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -212,109 +263,102 @@ export const objSilenSuiminReview = defineObject({
   apiName: "SilenSuiminReview",
   displayName: "Silent Suimin Review",
   pluralDisplayName: "Silent Suimin Reviews",
-  description: "An editorial review record documenting constitutional compliance checks (ADR-2606072800 N1-N10) against generated artifacts.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+  description: "Governed review artifact that audits a synthesis or evidence batch against constitutional constraints (N1-N10) before release.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reviewId: str(),
-    artifactType: str(),
-    artifactId: str(),
-    complianceStatus: str(),
-    violations: str(),
-    reviewedAt: ts(),
+    entityId: str(),
+    reviewScope: str(),
+    constitutionalViolations: int(),
     reviewerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewTimestamp: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkEvidenceFromSource = defineLink({
-  apiName: "evidenceFromSource",
+export const linkConditionHasEvidenceRecords = defineLink({
+  apiName: "conditionHasEvidenceRecords",
+  one: {
+    object: objConditionProfile,
+    metadata: {
+      apiName: "evidenceRecords",
+      displayName: "evidenceRecords",
+      pluralDisplayName: "evidenceRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTreatmentEvidenceRecord,
+    metadata: {
+      apiName: "conditionProfile",
+      displayName: "conditionProfile",
+      pluralDisplayName: "conditionProfile",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEvidenceRecordSourcedFromWhitelist = defineLink({
+  apiName: "evidenceRecordSourcedFromWhitelist",
   one: {
     object: objTreatmentEvidenceRecord,
     metadata: {
-      apiName: "sourceEntries",
-      displayName: "sourceEntries",
-      pluralDisplayName: "sourceEntries",
+      apiName: "sourceWhitelistEntries",
+      displayName: "sourceWhitelistEntries",
+      pluralDisplayName: "sourceWhitelistEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSourceWhitelistEntry,
     metadata: {
-      apiName: "evidenceRecords",
-      displayName: "evidenceRecords",
-      pluralDisplayName: "evidenceRecords",
+      apiName: "evidenceRecord",
+      displayName: "evidenceRecord",
+      pluralDisplayName: "evidenceRecord",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "evidenceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSynthesisIncludesEvidence = defineLink({
-  apiName: "synthesisIncludesEvidence",
+export const linkConditionProfileHasSynthesis = defineLink({
+  apiName: "conditionProfileHasSynthesis",
   one: {
-    object: objTreatmentSynthesis,
-    metadata: {
-      apiName: "evidenceRecords",
-      displayName: "evidenceRecords",
-      pluralDisplayName: "evidenceRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTreatmentEvidenceRecord,
-    metadata: {
-      apiName: "synthesis",
-      displayName: "synthesis",
-      pluralDisplayName: "synthesis",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "synthesisId",
-});
-
-export const linkSynthesisForCondition = defineLink({
-  apiName: "synthesisForCondition",
-  one: {
-    object: objTreatmentSynthesis,
-    metadata: {
-      apiName: "conditionProfiles",
-      displayName: "conditionProfiles",
-      pluralDisplayName: "conditionProfiles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objConditionProfile,
     metadata: {
-      apiName: "synthesis",
-      displayName: "synthesis",
-      pluralDisplayName: "synthesis",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "synthesisId",
-});
-
-export const linkReferralForCondition = defineLink({
-  apiName: "referralForCondition",
-  one: {
-    object: objReferralPathway,
-    metadata: {
-      apiName: "conditionProfiles",
-      displayName: "conditionProfiles",
-      pluralDisplayName: "conditionProfiles",
+      apiName: "treatmentSyntheses",
+      displayName: "treatmentSyntheses",
+      pluralDisplayName: "treatmentSyntheses",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objConditionProfile,
+    object: objTreatmentSynthesis,
+    metadata: {
+      apiName: "conditionProfile",
+      displayName: "conditionProfile",
+      pluralDisplayName: "conditionProfile",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTreatmentSynthesisRoutesToReferral = defineLink({
+  apiName: "treatmentSynthesisRoutesToReferral",
+  one: {
+    object: objTreatmentSynthesis,
     metadata: {
       apiName: "referralPathways",
       displayName: "referralPathways",
@@ -322,43 +366,98 @@ export const linkReferralForCondition = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pathwayId",
+  toMany: {
+    object: objReferralPathway,
+    metadata: {
+      apiName: "treatmentSynthesis",
+      displayName: "treatmentSynthesis",
+      pluralDisplayName: "treatmentSynthesis",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewCoversArtifact = defineLink({
-  apiName: "reviewCoversArtifact",
+export const linkSilenReviewAuditsArtifact = defineLink({
+  apiName: "silenReviewAuditsArtifact",
   one: {
     object: objSilenSuiminReview,
     metadata: {
-      apiName: "synthesisRecords",
-      displayName: "synthesisRecords",
-      pluralDisplayName: "synthesisRecords",
+      apiName: "auditedSyntheses",
+      displayName: "auditedSyntheses",
+      pluralDisplayName: "auditedSyntheses",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTreatmentSynthesis,
     metadata: {
-      apiName: "review",
-      displayName: "review",
-      pluralDisplayName: "review",
+      apiName: "silenReview",
+      displayName: "silenReview",
+      pluralDisplayName: "silenReview",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionApproveSourceWhitelist = defineCreateObjectAction({
-  objectType: objSourceWhitelistEntry,
-  apiName: "approve-source-whitelist",
-  displayName: "Approve Source Whitelist",
-  description: "Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "suiminSleepEvidenceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "suiminSleepEvidenceGovernedRecords",
+      displayName: "suiminSleepEvidenceGovernedRecords",
+      pluralDisplayName: "suiminSleepEvidenceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConditionProfile,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "suiminSleepEvidenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "suiminSleepEvidenceDomainItems",
+      displayName: "suiminSleepEvidenceDomainItems",
+      pluralDisplayName: "suiminSleepEvidenceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConditionProfile,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionUpdateConditionProfile = defineCreateObjectAction({
+  objectType: objConditionProfile,
+  apiName: "update-condition-profile",
+  displayName: "Update Condition Profile",
+  description: "Updates the disorder code, label, or active status of a sleep-disorder condition profile.",
   status: "active",
   parameterConfiguration: {
-    whitelistId: reqStr(),
-    sourceName: reqStr(),
-    sourceType: reqStr(),
-    isApproved: reqBool(),
+    entityId: reqStr(),
+    disorderCode: reqStr(),
+    disorderLabel: reqStr(),
+    waveNumber: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,17 +466,17 @@ export const actionApproveSourceWhitelist = defineCreateObjectAction({
   },
 });
 
-export const actionGenerateTreatmentSynthesis = defineCreateObjectAction({
-  objectType: objTreatmentSynthesis,
-  apiName: "generate-treatment-synthesis",
-  displayName: "Generate Treatment Synthesis",
-  description: "Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.",
+export const actionApproveSourceWhitelist = defineCreateObjectAction({
+  objectType: objSourceWhitelistEntry,
+  apiName: "approve-source-whitelist",
+  displayName: "Approve Source Whitelist",
+  description: "Approves a candidate evidence source onto the constitutional whitelist after admission review.",
   status: "active",
   parameterConfiguration: {
-    synthesisId: reqStr(),
-    disorderCode: reqStr(),
-    disorderName: reqStr(),
-    treatmentLandscape: reqStr(),
+    entityId: reqStr(),
+    sourceName: reqStr(),
+    sourceUrl: reqStr(),
+    sourceCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -390,13 +489,32 @@ export const actionConductSilenReview = defineCreateObjectAction({
   objectType: objSilenSuiminReview,
   apiName: "conduct-silen-review",
   displayName: "Conduct Silen Review",
-  description: "Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.",
+  description: "Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.",
   status: "active",
   parameterConfiguration: {
-    reviewId: reqStr(),
-    artifactType: reqStr(),
-    artifactId: reqStr(),
-    complianceStatus: reqStr(),
+    entityId: reqStr(),
+    reviewScope: reqStr(),
+    constitutionalViolations: reqInt(),
+    reviewerId: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateTreatmentSynthesis = defineCreateObjectAction({
+  objectType: objTreatmentSynthesis,
+  apiName: "generate-treatment-synthesis",
+  displayName: "Generate Treatment Synthesis",
+  description: "Assembles a treatment-option landscape from approved evidence records for a given condition profile.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    synthesisVersion: reqStr(),
+    disclaimerAttached: reqBool(),
+    treatmentOptionCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -409,32 +527,13 @@ export const actionActivateReferralPathway = defineCreateObjectAction({
   objectType: objReferralPathway,
   apiName: "activate-referral-pathway",
   displayName: "Activate Referral Pathway",
-  description: "Activate a referral pathway for a specific sleep disorder and region, making it available for routing.",
+  description: "Activates a referral routing pathway to a local sleep-medicine institution.",
   status: "active",
   parameterConfiguration: {
-    pathwayId: reqStr(),
-    targetDisorderCode: reqStr(),
+    entityId: reqStr(),
+    institutionName: reqStr(),
     institutionType: reqStr(),
     regionCode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateConditionProfile = defineCreateObjectAction({
-  objectType: objConditionProfile,
-  apiName: "update-condition-profile",
-  displayName: "Update Condition Profile",
-  description: "Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.",
-  status: "active",
-  parameterConfiguration: {
-    profileId: reqStr(),
-    disorderCode: reqStr(),
-    disorderName: reqStr(),
-    symptomList: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

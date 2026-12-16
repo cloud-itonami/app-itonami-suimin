@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-referral-pathway": {
       "apiName": "activate-referral-pathway",
-      "description": "Activate a referral pathway for a specific sleep disorder and region, making it available for routing.",
+      "description": "Activates a referral routing pathway to a local sleep-medicine institution.",
       "displayName": "Activate Referral Pathway",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -91,6 +118,15 @@
             }
           }
         },
+        "institutionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InstitutionName",
+          "required": true,
+          "typeClasses": []
+        },
         "institutionType": {
           "dataType": {
             "type": "string"
@@ -109,13 +145,13 @@
           "required": false,
           "typeClasses": []
         },
-        "pathwayId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PathwayId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "regionCode": {
@@ -127,22 +163,13 @@
           "required": true,
           "typeClasses": []
         },
-        "routingPriority": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RoutingPriority",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetDisorderCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetDisorderCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "approve-source-whitelist": {
       "apiName": "approve-source-whitelist",
-      "description": "Approve a new evidence source onto the whitelist, setting isApproved to true and recording the approval timestamp.",
+      "description": "Approves a candidate evidence source onto the constitutional whitelist after admission review.",
       "displayName": "Approve Source Whitelist",
       "operations": [
         {
@@ -178,12 +205,21 @@
         }
       ],
       "parameters": {
-        "approvalDate": {
+        "approvalTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ApprovalDate",
+          "displayName": "ApprovalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -205,13 +241,13 @@
           "required": true,
           "typeClasses": []
         },
-        "evidenceId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvidenceId",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -282,16 +318,34 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "reviewerNote": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerNote",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCategory",
+          "required": true,
           "typeClasses": []
         },
         "sourceName": {
@@ -303,12 +357,12 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceType": {
+        "sourceUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceType",
+          "displayName": "SourceUrl",
           "required": true,
           "typeClasses": []
         },
@@ -327,15 +381,6 @@
           },
           "description": "",
           "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "whitelistId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WhitelistId",
           "required": true,
           "typeClasses": []
         }
@@ -345,7 +390,7 @@
     },
     "conduct-silen-review": {
       "apiName": "conduct-silen-review",
-      "description": "Run a constitutional compliance review (ADR-2606072800 N1-N10) against a generated artifact and record the compliance verdict.",
+      "description": "Initiates a constitutional audit (N1-N10 gate check) against a synthesis or evidence batch.",
       "displayName": "Conduct Silen Review",
       "operations": [
         {
@@ -354,30 +399,21 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "artifactType": {
+        "constitutionalViolations": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ArtifactType",
-          "required": true,
-          "typeClasses": []
-        },
-        "complianceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ComplianceStatus",
+          "displayName": "ConstitutionalViolations",
           "required": true,
           "typeClasses": []
         },
@@ -396,6 +432,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -461,21 +506,48 @@
             }
           }
         },
-        "reviewId": {
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewScope",
           "required": true,
           "typeClasses": []
         },
-        "reviewedAt": {
+        "reviewTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewedAt",
+          "displayName": "ReviewTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +557,7 @@
           },
           "description": "",
           "displayName": "ReviewerId",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -505,15 +577,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "violations": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Violations",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.conduct-silen-review",
@@ -521,7 +584,7 @@
     },
     "generate-treatment-synthesis": {
       "apiName": "generate-treatment-synthesis",
-      "description": "Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.",
+      "description": "Assembles a treatment-option landscape from approved evidence records for a given condition profile.",
       "displayName": "Generate Treatment Synthesis",
       "operations": [
         {
@@ -530,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -539,30 +611,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disclaimerText": {
+        "disclaimerAttached": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "DisclaimerText",
-          "required": false,
-          "typeClasses": []
-        },
-        "disorderCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisorderCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "disorderName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisorderName",
+          "displayName": "DisclaimerAttached",
           "required": true,
           "typeClasses": []
         },
@@ -572,6 +626,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -602,12 +665,12 @@
             }
           }
         },
-        "generatedAt": {
+        "generationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "GenerationTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -646,39 +709,48 @@
             }
           }
         },
-        "isCurrent": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCurrent",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "synthesisId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SynthesisId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "synthesisVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SynthesisVersion",
           "required": true,
           "typeClasses": []
         },
-        "treatmentLandscape": {
+        "treatmentOptionCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "TreatmentLandscape",
+          "displayName": "TreatmentOptionCount",
           "required": true,
           "typeClasses": []
         },
@@ -706,7 +778,7 @@
     },
     "update-condition-profile": {
       "apiName": "update-condition-profile",
-      "description": "Update a condition profile with new diagnostic criteria references or symptom information from authoritative sources.",
+      "description": "Updates the disorder code, label, or active status of a sleep-disorder condition profile.",
       "displayName": "Update Condition Profile",
       "operations": [
         {
@@ -715,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -722,15 +803,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "diagnosticCriteria": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DiagnosticCriteria",
-          "required": false,
           "typeClasses": []
         },
         "disorderCode": {
@@ -742,12 +814,12 @@
           "required": true,
           "typeClasses": []
         },
-        "disorderName": {
+        "disorderLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisorderName",
+          "displayName": "DisorderLabel",
           "required": true,
           "typeClasses": []
         },
@@ -757,6 +829,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -822,6 +903,15 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
         "lastUpdated": {
           "dataType": {
             "type": "timestamp"
@@ -831,48 +921,21 @@
           "required": false,
           "typeClasses": []
         },
-        "pathwayId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PathwayId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "profileId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProfileId",
-          "required": true,
-          "typeClasses": []
-        },
-        "symptomList": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SymptomList",
-          "required": true,
-          "typeClasses": []
-        },
-        "synthesisId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SynthesisId",
-          "required": false,
-          "typeClasses": []
-        },
-        "treatmentRelevant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TreatmentRelevant",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -893,6 +956,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "waveNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WaveNumber",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.update-condition-profile",
@@ -901,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-suimin under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConditionProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1020,21 +1084,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesis",
-          "cardinality": "ONE",
-          "displayName": "synthesis",
-          "foreignKeyPropertyApiName": "synthesisId",
-          "linkTypeRid": "ri.TreatmentSynthesis.synthesis-for-condition.ConditionProfile",
+          "apiName": "evidenceRecords",
+          "cardinality": "MANY",
+          "displayName": "evidenceRecords",
+          "linkTypeRid": "ri.ConditionProfile.condition-has-evidence-records.TreatmentEvidenceRecord",
+          "objectTypeApiName": "TreatmentEvidenceRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "treatmentSyntheses",
+          "cardinality": "MANY",
+          "displayName": "treatmentSyntheses",
+          "linkTypeRid": "ri.ConditionProfile.condition-profile-has-synthesis.TreatmentSynthesis",
           "objectTypeApiName": "TreatmentSynthesis",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referralPathways",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "referralPathways",
-          "foreignKeyPropertyApiName": "pathwayId",
-          "linkTypeRid": "ri.ReferralPathway.referral-for-condition.ConditionProfile",
-          "objectTypeApiName": "ReferralPathway",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.suimin-sleep-evidence-to-repository-anchor.ConditionProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.suimin-sleep-evidence-to-canonical-parent.ConditionProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1042,7 +1122,7 @@
         "aliases": [],
         "apiName": "ConditionProfile",
         "datasources": [],
-        "description": "A curated profile of a sleep disorder including clinical characteristics, diagnostic criteria references, and treatment-relevant parameters.",
+        "description": "Canonical profile of a sleep disorder (Wave 1 = OSA/CSA) used as the anchor for evidence synthesis and referral routing.",
         "displayName": "Condition Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1050,26 +1130,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "profileId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ConditionProfile.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConditionProfile.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "diagnosticCriteria": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DiagnosticCriteria",
-            "rid": "ri.ConditionProfile.diagnosticCriteria",
+            "displayName": "CreatedAt",
+            "rid": "ri.ConditionProfile.createdAt",
             "status": {
               "type": "active"
             },
@@ -1088,12 +1168,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disorderName": {
+          "disorderLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DisorderName",
-            "rid": "ri.ConditionProfile.disorderName",
+            "displayName": "DisorderLabel",
+            "rid": "ri.ConditionProfile.disorderLabel",
             "status": {
               "type": "active"
             },
@@ -1106,6 +1186,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ConditionProfile.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ConditionProfile.entityId",
             "status": {
               "type": "active"
             },
@@ -1136,6 +1228,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ConditionProfile.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastUpdated": {
             "dataType": {
               "type": "timestamp"
@@ -1148,60 +1252,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pathwayId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PathwayId",
-            "rid": "ri.ConditionProfile.pathwayId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConditionProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "profileId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProfileId",
-            "rid": "ri.ConditionProfile.profileId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "symptomList": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SymptomList",
-            "rid": "ri.ConditionProfile.symptomList",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "synthesisId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SynthesisId",
-            "rid": "ri.ConditionProfile.synthesisId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "treatmentRelevant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "TreatmentRelevant",
-            "rid": "ri.ConditionProfile.treatmentRelevant",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConditionProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1231,18 +1299,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "waveNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WaveNumber",
+            "rid": "ri.ConditionProfile.waveNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ConditionProfile",
         "status": "ACTIVE",
-        "titleProperty": "profileId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ReferralPathway": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1251,11 +1331,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "conditionProfiles",
-          "cardinality": "MANY",
-          "displayName": "conditionProfiles",
-          "linkTypeRid": "ri.ReferralPathway.referral-for-condition.ConditionProfile",
-          "objectTypeApiName": "ConditionProfile",
+          "apiName": "treatmentSynthesis",
+          "cardinality": "ONE",
+          "displayName": "treatmentSynthesis",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TreatmentSynthesis.treatment-synthesis-routes-to-referral.ReferralPathway",
+          "objectTypeApiName": "TreatmentSynthesis",
           "status": "ACTIVE"
         }
       ],
@@ -1263,7 +1344,7 @@
         "aliases": [],
         "apiName": "ReferralPathway",
         "datasources": [],
-        "description": "A routing definition connecting a sleep disorder to local sleep-medicine institutions (sleep-specialty clinics, certified sleep-testing facilities).",
+        "description": "Routing record connecting a synthesized treatment landscape to local sleep-medicine institutions (sleep specialty clinics, certified sleep-testing facilities).",
         "displayName": "Referral Pathway",
         "icon": {
           "color": "#2D72D2",
@@ -1271,8 +1352,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pathwayId",
+        "primaryKey": "entityId",
         "properties": {
+          "activationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.ReferralPathway.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReferralPathway.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1291,6 +1396,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ReferralPathway.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ReferralPathway.entityId",
             "status": {
               "type": "active"
             },
@@ -1321,6 +1438,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "institutionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InstitutionName",
+            "rid": "ri.ReferralPathway.institutionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "institutionType": {
             "dataType": {
               "type": "string"
@@ -1345,12 +1474,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pathwayId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PathwayId",
-            "rid": "ri.ReferralPathway.pathwayId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReferralPathway.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1369,24 +1498,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routingPriority": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RoutingPriority",
-            "rid": "ri.ReferralPathway.routingPriority",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetDisorderCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetDisorderCode",
-            "rid": "ri.ReferralPathway.targetDisorderCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReferralPathway.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1420,14 +1537,14 @@
         },
         "rid": "ri.ReferralPathway",
         "status": "ACTIVE",
-        "titleProperty": "pathwayId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilenSuiminReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1436,10 +1553,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesisRecords",
+          "apiName": "auditedSyntheses",
           "cardinality": "MANY",
-          "displayName": "synthesisRecords",
-          "linkTypeRid": "ri.SilenSuiminReview.review-covers-artifact.TreatmentSynthesis",
+          "displayName": "auditedSyntheses",
+          "linkTypeRid": "ri.SilenSuiminReview.silen-review-audits-artifact.TreatmentSynthesis",
           "objectTypeApiName": "TreatmentSynthesis",
           "status": "ACTIVE"
         }
@@ -1448,7 +1565,7 @@
         "aliases": [],
         "apiName": "SilenSuiminReview",
         "datasources": [],
-        "description": "An editorial review record documenting constitutional compliance checks (ADR-2606072800 N1-N10) against generated artifacts.",
+        "description": "Governed review artifact that audits a synthesis or evidence batch against constitutional constraints (N1-N10) before release.",
         "displayName": "Silent Suimin Review",
         "icon": {
           "color": "#2D72D2",
@@ -1456,38 +1573,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.SilenSuiminReview.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenSuiminReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "artifactType": {
+          "constitutionalViolations": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.SilenSuiminReview.artifactType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "complianceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ComplianceStatus",
-            "rid": "ri.SilenSuiminReview.complianceStatus",
+            "displayName": "ConstitutionalViolations",
+            "rid": "ri.SilenSuiminReview.constitutionalViolations",
             "status": {
               "type": "active"
             },
@@ -1518,6 +1623,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SilenSuiminReview.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1542,24 +1659,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "isApproved": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.SilenSuiminReview.reviewId",
+            "displayName": "IsApproved",
+            "rid": "ri.SilenSuiminReview.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenSuiminReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenSuiminReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewScope",
+            "rid": "ri.SilenSuiminReview.reviewScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewedAt",
-            "rid": "ri.SilenSuiminReview.reviewedAt",
+            "displayName": "ReviewTimestamp",
+            "rid": "ri.SilenSuiminReview.reviewTimestamp",
             "status": {
               "type": "active"
             },
@@ -1601,30 +1754,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "violations": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Violations",
-            "rid": "ri.SilenSuiminReview.violations",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SilenSuiminReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SourceWhitelistEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1633,11 +1774,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceRecords",
+          "apiName": "evidenceRecord",
           "cardinality": "ONE",
-          "displayName": "evidenceRecords",
-          "foreignKeyPropertyApiName": "evidenceId",
-          "linkTypeRid": "ri.TreatmentEvidenceRecord.evidence-from-source.SourceWhitelistEntry",
+          "displayName": "evidenceRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TreatmentEvidenceRecord.evidence-record-sourced-from-whitelist.SourceWhitelistEntry",
           "objectTypeApiName": "TreatmentEvidenceRecord",
           "status": "ACTIVE"
         }
@@ -1646,7 +1787,7 @@
         "aliases": [],
         "apiName": "SourceWhitelistEntry",
         "datasources": [],
-        "description": "An approved evidence source (journal, database, guideline body) registered in the whitelist; only whitelisted sources may contribute evidence.",
+        "description": "Governed registry entry for an authoritative evidence source (PubMed, Cochrane, AASM, etc.) admitted under the constitutional whitelist.",
         "displayName": "Source Whitelist Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1654,14 +1795,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "whitelistId",
+        "primaryKey": "entityId",
         "properties": {
-          "approvalDate": {
+          "approvalTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ApprovalDate",
-            "rid": "ri.SourceWhitelistEntry.approvalDate",
+            "displayName": "ApprovalTimestamp",
+            "rid": "ri.SourceWhitelistEntry.approvalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceWhitelistEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1692,12 +1845,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvidenceId",
-            "rid": "ri.SourceWhitelistEntry.evidenceId",
+            "displayName": "EntityId",
+            "rid": "ri.SourceWhitelistEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1740,12 +1893,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerNote": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerNote",
-            "rid": "ri.SourceWhitelistEntry.reviewerNote",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceWhitelistEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceWhitelistEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCategory",
+            "rid": "ri.SourceWhitelistEntry.sourceCategory",
             "status": {
               "type": "active"
             },
@@ -1764,12 +1941,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceType": {
+          "sourceUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceType",
-            "rid": "ri.SourceWhitelistEntry.sourceType",
+            "displayName": "SourceUrl",
+            "rid": "ri.SourceWhitelistEntry.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1799,30 +1976,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "whitelistId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WhitelistId",
-            "rid": "ri.SourceWhitelistEntry.whitelistId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SourceWhitelistEntry",
         "status": "ACTIVE",
-        "titleProperty": "whitelistId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TreatmentEvidenceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1831,20 +1996,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceEntries",
-          "cardinality": "MANY",
-          "displayName": "sourceEntries",
-          "linkTypeRid": "ri.TreatmentEvidenceRecord.evidence-from-source.SourceWhitelistEntry",
-          "objectTypeApiName": "SourceWhitelistEntry",
+          "apiName": "conditionProfile",
+          "cardinality": "ONE",
+          "displayName": "conditionProfile",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConditionProfile.condition-has-evidence-records.TreatmentEvidenceRecord",
+          "objectTypeApiName": "ConditionProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "synthesis",
-          "cardinality": "ONE",
-          "displayName": "synthesis",
-          "foreignKeyPropertyApiName": "synthesisId",
-          "linkTypeRid": "ri.TreatmentSynthesis.synthesis-includes-evidence.TreatmentEvidenceRecord",
-          "objectTypeApiName": "TreatmentSynthesis",
+          "apiName": "sourceWhitelistEntries",
+          "cardinality": "MANY",
+          "displayName": "sourceWhitelistEntries",
+          "linkTypeRid": "ri.TreatmentEvidenceRecord.evidence-record-sourced-from-whitelist.SourceWhitelistEntry",
+          "objectTypeApiName": "SourceWhitelistEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1852,7 +2017,7 @@
         "aliases": [],
         "apiName": "TreatmentEvidenceRecord",
         "datasources": [],
-        "description": "A single evidence item (RCT, systematic review, cohort study, guideline) extracted from a whitelisted source and graded via GRADE methodology.",
+        "description": "Individual evidence record extracted from a whitelisted source, carrying study design, GRADE evidence level, and treatment modality metadata.",
         "displayName": "Treatment Evidence Record",
         "icon": {
           "color": "#2D72D2",
@@ -1860,14 +2025,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "evidenceId",
+        "primaryKey": "entityId",
         "properties": {
-          "abstractSummary": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AbstractSummary",
-            "rid": "ri.TreatmentEvidenceRecord.abstractSummary",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TreatmentEvidenceRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1886,6 +2051,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "doiOrPmid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DoiOrPmid",
+            "rid": "ri.TreatmentEvidenceRecord.doiOrPmid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1898,12 +2075,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvidenceId",
-            "rid": "ri.TreatmentEvidenceRecord.evidenceId",
+            "displayName": "EntityId",
+            "rid": "ri.TreatmentEvidenceRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1922,6 +2099,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "extractionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExtractionTimestamp",
+            "rid": "ri.TreatmentEvidenceRecord.extractionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1934,36 +2123,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gradeLevel": {
+          "gradeEvidenceLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GradeLevel",
-            "rid": "ri.TreatmentEvidenceRecord.gradeLevel",
+            "displayName": "GradeEvidenceLevel",
+            "rid": "ri.TreatmentEvidenceRecord.gradeEvidenceLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationYear": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PublicationYear",
-            "rid": "ri.TreatmentEvidenceRecord.publicationYear",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TreatmentEvidenceRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceIdentifier": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceIdentifier",
-            "rid": "ri.TreatmentEvidenceRecord.sourceIdentifier",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TreatmentEvidenceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1976,18 +2165,6 @@
             },
             "displayName": "StudyDesign",
             "rid": "ri.TreatmentEvidenceRecord.studyDesign",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "synthesisId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SynthesisId",
-            "rid": "ri.TreatmentEvidenceRecord.synthesisId",
             "status": {
               "type": "active"
             },
@@ -2033,14 +2210,14 @@
         },
         "rid": "ri.TreatmentEvidenceRecord",
         "status": "ACTIVE",
-        "titleProperty": "evidenceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TreatmentSynthesis": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2049,27 +2226,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceRecords",
-          "cardinality": "MANY",
-          "displayName": "evidenceRecords",
-          "linkTypeRid": "ri.TreatmentSynthesis.synthesis-includes-evidence.TreatmentEvidenceRecord",
-          "objectTypeApiName": "TreatmentEvidenceRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "conditionProfiles",
-          "cardinality": "MANY",
-          "displayName": "conditionProfiles",
-          "linkTypeRid": "ri.TreatmentSynthesis.synthesis-for-condition.ConditionProfile",
+          "apiName": "conditionProfile",
+          "cardinality": "ONE",
+          "displayName": "conditionProfile",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConditionProfile.condition-profile-has-synthesis.TreatmentSynthesis",
           "objectTypeApiName": "ConditionProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "review",
+          "apiName": "referralPathways",
+          "cardinality": "MANY",
+          "displayName": "referralPathways",
+          "linkTypeRid": "ri.TreatmentSynthesis.treatment-synthesis-routes-to-referral.ReferralPathway",
+          "objectTypeApiName": "ReferralPathway",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "silenReview",
           "cardinality": "ONE",
-          "displayName": "review",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenSuiminReview.review-covers-artifact.TreatmentSynthesis",
+          "displayName": "silenReview",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenSuiminReview.silen-review-audits-artifact.TreatmentSynthesis",
           "objectTypeApiName": "SilenSuiminReview",
           "status": "ACTIVE"
         }
@@ -2078,7 +2256,7 @@
         "aliases": [],
         "apiName": "TreatmentSynthesis",
         "datasources": [],
-        "description": "A synthesized landscape of treatment options for a specific sleep disorder, aggregating graded evidence and presenting a plain-language comparison.",
+        "description": "Synthesized landscape of treatment options for a condition, assembled from whitelisted evidence records with mandatory disclaimer attachment.",
         "displayName": "Treatment Synthesis",
         "icon": {
           "color": "#2D72D2",
@@ -2086,8 +2264,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "synthesisId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TreatmentSynthesis.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2100,36 +2290,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "disclaimerText": {
+          "disclaimerAttached": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "DisclaimerText",
-            "rid": "ri.TreatmentSynthesis.disclaimerText",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disorderCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisorderCode",
-            "rid": "ri.TreatmentSynthesis.disorderCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disorderName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisorderName",
-            "rid": "ri.TreatmentSynthesis.disorderName",
+            "displayName": "DisclaimerAttached",
+            "rid": "ri.TreatmentSynthesis.disclaimerAttached",
             "status": {
               "type": "active"
             },
@@ -2148,6 +2314,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TreatmentSynthesis.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2160,12 +2338,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
+          "generationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GeneratedAt",
-            "rid": "ri.TreatmentSynthesis.generatedAt",
+            "displayName": "GenerationTimestamp",
+            "rid": "ri.TreatmentSynthesis.generationTimestamp",
             "status": {
               "type": "active"
             },
@@ -2184,48 +2362,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCurrent": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCurrent",
-            "rid": "ri.TreatmentSynthesis.isCurrent",
+            "displayName": "IsPublished",
+            "rid": "ri.TreatmentSynthesis.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.TreatmentSynthesis.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TreatmentSynthesis.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "synthesisId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SynthesisId",
-            "rid": "ri.TreatmentSynthesis.synthesisId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TreatmentSynthesis.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "treatmentLandscape": {
+          "synthesisVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TreatmentLandscape",
-            "rid": "ri.TreatmentSynthesis.treatmentLandscape",
+            "displayName": "SynthesisVersion",
+            "rid": "ri.TreatmentSynthesis.synthesisVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "treatmentOptionCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TreatmentOptionCount",
+            "rid": "ri.TreatmentSynthesis.treatmentOptionCount",
             "status": {
               "type": "active"
             },
@@ -2259,57 +2449,179 @@
         },
         "rid": "ri.TreatmentSynthesis",
         "status": "ACTIVE",
-        "titleProperty": "synthesisId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "suiminSleepEvidenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "suiminSleepEvidenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.suimin-sleep-evidence-to-repository-anchor.ConditionProfile",
+          "objectTypeApiName": "ConditionProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "suiminSleepEvidenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "suiminSleepEvidenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.suimin-sleep-evidence-to-canonical-parent.ConditionProfile",
+          "objectTypeApiName": "ConditionProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSuimin",
-    "description": "Ontology for curating, grading, and synthesizing treatment evidence from whitelisted sleep-disorder sources and routing users to local sleep-medicine institutions.",
-    "displayName": "Suimin Sleep-Disorder Evidence Synthesis",
+    "description": "Governed ontology for curating, synthesizing, and routing sleep-disorder treatment evidence exclusively from whitelisted authoritative sources while enforcing constitutional non-diagnostic boundaries.",
+    "displayName": "Suimin Sleep-Disorder Evidence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-suimin-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateTreatmentSynthesis {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    disclaimerText: {
-      displayName: 'DisclaimerText';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    disorderCode: {
-      displayName: 'DisorderCode';
+    disclaimerAttached: {
+      displayName: 'DisclaimerAttached';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    disorderName: {
-      displayName: 'DisorderName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,14 +35,20 @@ export namespace generateTreatmentSynthesis {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
+    generationTimestamp: {
+      displayName: 'GenerationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -59,29 +59,35 @@ export namespace generateTreatmentSynthesis {
       nullable: false;
       type: 'string';
     };
-    isCurrent: {
-      displayName: 'IsCurrent';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    synthesisId: {
-      displayName: 'SynthesisId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    synthesisVersion: {
+      displayName: 'SynthesisVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    treatmentLandscape: {
-      displayName: 'TreatmentLandscape';
+    treatmentOptionCount: {
+      displayName: 'TreatmentOptionCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +104,34 @@ export namespace generateTreatmentSynthesis {
   };
 
   /**
-   * Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.
+   * Assembles a treatment-option landscape from approved evidence records for a given condition profile.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly disclaimerText?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly disorderCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly disorderName: ActionParam.PrimitiveType<'string'>;
+    readonly disclaimerAttached: ActionParam.PrimitiveType<'boolean'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly synthesisId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly treatmentLandscape: ActionParam.PrimitiveType<'string'>;
+    readonly synthesisVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly treatmentOptionCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace generateTreatmentSynthesis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.
+     * Assembles a treatment-option landscape from approved evidence records for a given condition profile.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateTreatmentSynthesis.Params,
@@ -148,31 +156,32 @@ export namespace generateTreatmentSynthesis {
 }
 
 /**
- * Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.
+ * Assembles a treatment-option landscape from approved evidence records for a given condition profile.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [disclaimerText]
- * @param {ActionParam.PrimitiveType<"string">} disorderCode
- * @param {ActionParam.PrimitiveType<"string">} disorderName
+ * @param {ActionParam.PrimitiveType<"boolean">} disclaimerAttached
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generationTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrent]
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
- * @param {ActionParam.PrimitiveType<"string">} synthesisId
- * @param {ActionParam.PrimitiveType<"string">} treatmentLandscape
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} synthesisVersion
+ * @param {ActionParam.PrimitiveType<"integer">} treatmentOptionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateTreatmentSynthesis extends ActionDefinition<generateTreatmentSynthesis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateTreatmentSynthesis';
-    description: 'Create a new treatment synthesis artifact for a given sleep disorder by aggregating all whitelisted evidence records and applying GRADE grading.';
+    description: 'Assembles a treatment-option landscape from approved evidence records for a given condition profile.';
     displayName: 'Generate Treatment Synthesis';
     modifiedEntities: {
       TreatmentSynthesis: {
